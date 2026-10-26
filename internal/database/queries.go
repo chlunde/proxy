@@ -119,7 +119,7 @@ func (db *DB) GetVersionByPURL(purl string) (*Version, error) {
 		       yanked, source, enriched_at, created_at, updated_at
 		FROM versions WHERE purl = ?
 	`)
-	err := db.Get(&v, query, purl)
+	err := db.getPrepared(&v, query, purl)
 	if err == sql.ErrNoRows {
 		return nil, nil
 	}
@@ -1357,7 +1357,7 @@ func (db *DB) GetMetadataCacheStats() ([]MetadataCacheStats, error) {
 func (db *DB) GetMetadataCache(ecosystem, name string) (*MetadataCacheEntry, error) {
 	var entry MetadataCacheEntry
 	query := db.Rebind(`SELECT ` + metadataCacheColumns + ` FROM metadata_cache WHERE ecosystem = ? AND name = ?`)
-	err := db.Get(&entry, query, ecosystem, name)
+	err := db.getPrepared(&entry, query, ecosystem, name)
 	if err == sql.ErrNoRows {
 		return nil, nil
 	}

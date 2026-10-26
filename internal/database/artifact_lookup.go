@@ -49,7 +49,7 @@ func (db *DB) FindArtifact(packagePURL, versionPURL, filename string) (*FoundArt
 		LEFT JOIN packages ON packages.purl = versions.package_purl AND packages.purl = ?
 		WHERE artifacts.version_purl = ? AND artifacts.filename = ?
 	`)
-	err := db.Get(&row, query, packagePURL, versionPURL, filename)
+	err := db.getPrepared(&row, query, packagePURL, versionPURL, filename)
 	if errors.Is(err, sql.ErrNoRows) {
 		return &FoundArtifact{}, nil
 	}
