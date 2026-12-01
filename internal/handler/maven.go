@@ -10,6 +10,7 @@ import (
 	"net/http"
 	"path"
 	"strings"
+	"sync"
 
 	"github.com/git-pkgs/proxy/internal/retention"
 	"github.com/git-pkgs/purl"
@@ -49,6 +50,9 @@ type MavenHandler struct {
 	pluginPortalUpstreamURL string
 	proxyURL                string
 	repositories            map[string]mavenSource
+	// timePause holds, by upstream URL, until when a repository is not
+	// asked for publish times; see lookupTime.
+	timePause sync.Map
 }
 
 // mavenSource is the repository a request is served from.
@@ -303,6 +307,7 @@ func (h *MavenHandler) handleDownload(w http.ResponseWriter, r *http.Request, so
 		return
 	}
 
+	h.servePublishTime(w, r, source, urlPath, version, result.Cached)
 	ServeArtifactRequest(w, r, result)
 }
 
