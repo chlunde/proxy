@@ -59,6 +59,8 @@ func TestUpstreamEcosystems(t *testing.T) {
 	}
 	u.Git = map[string]config.GitUpstream{"github": {URL: "https://github.com"}}
 	u.GoSumDBs = map[string]string{"sum.example.org": "https://sum.example.org"}
+	u.MavenRepositories = map[string]string{"internal": "https://maven.example.org/releases"}
+	u.MavenRoutes = map[string]string{"com.example": "internal", "com.example.legacy": "deny"}
 	u.Auth = map[string]config.AuthConfig{
 		"https://npm.example.org":   {Type: "basic", Username: "basic-user", Password: "basic-secret"},
 		"https://files.example.org": {Type: "header", HeaderName: "X-Api-Key", HeaderValue: "header-secret"},
@@ -78,6 +80,8 @@ func TestUpstreamEcosystems(t *testing.T) {
 		"upstream.generic my files":                {Setting: "upstream.generic", Name: "my files", Path: "http://proxy.test/generic/my%20files/", host: "morefiles.example.org"},
 		"upstream.git github":                      {Setting: "upstream.git", Name: "github", Path: "http://proxy.test/git/github/", host: "github.com"},
 		"upstream.go_sumdbs sum.example.org":       {Setting: "upstream.go_sumdbs", Name: "sum.example.org", Path: "http://proxy.test/go/sumdb/sum.example.org/", host: "sum.example.org"},
+		"upstream.maven_routes com.example":        {Setting: "upstream.maven_routes", Name: "com.example", Path: "http://proxy.test/maven/", host: "maven.example.org"},
+		"upstream.maven_routes com.example.legacy": {Setting: "upstream.maven_routes", Name: "com.example.legacy", Path: "http://proxy.test/maven/"},
 		"upstream.arch archlinux":                  {Setting: "upstream.arch", Name: "archlinux", Path: "http://proxy.test/arch/archlinux/", host: "geo.mirror.pkgbuild.com"},
 		"upstream.freebsd freebsd":                 {Setting: "upstream.freebsd", Name: "freebsd", Path: "http://proxy.test/freebsd/freebsd/", host: "pkg.freebsd.org"},
 		"upstream.cargo_download ":                 {Setting: "upstream.cargo_download", Path: "http://proxy.test/cargo/", host: "static.crates.io"},

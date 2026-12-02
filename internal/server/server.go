@@ -532,7 +532,7 @@ func (s *Server) mountProtocolHandlersAt(r chi.Router, proxy *handler.Proxy, bas
 		baseURL,
 		s.cfg.Upstream.Maven,
 		s.cfg.Upstream.GradlePluginPortal,
-	).WithRepositories(s.cfg.Upstream.MavenRepositories)
+	).WithRepositories(s.cfg.Upstream.MavenRepositories).WithRoutes(s.cfg.Upstream.MavenRoutes)
 	gradleHandler := handler.NewGradleBuildCacheHandler(proxy)
 	nugetHandler := handler.NewNuGetHandlerWithUpstreams(
 		proxy,

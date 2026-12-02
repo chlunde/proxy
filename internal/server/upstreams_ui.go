@@ -94,6 +94,11 @@ func upstreamEcosystems(baseURL string, u *config.UpstreamConfig) []UpstreamEcos
 	for name, upstream := range u.Git {
 		git[name] = upstream.URL
 	}
+	// A Maven route lists the repository it goes to; "deny" has no host.
+	mavenRoutes := make(map[string]string, len(u.MavenRoutes))
+	for prefix, name := range u.MavenRoutes {
+		mavenRoutes[prefix] = u.MavenRepositories[name]
+	}
 	single := func(key, path, url string) upstreamSetting { return upstreamSetting{key: key, path: path, url: url} }
 	named := func(key, path string, m map[string]string) upstreamSetting {
 		return upstreamSetting{key: key, path: path, named: m}
@@ -116,6 +121,7 @@ func upstreamEcosystems(baseURL string, u *config.UpstreamConfig) []UpstreamEcos
 		{"Maven", "maven", []upstreamSetting{
 			single("upstream.maven", "/maven/", u.Maven),
 			named("upstream.maven_repositories", "/maven/{name}/", u.MavenRepositories),
+			named("upstream.maven_routes", "/maven/", mavenRoutes),
 			single("upstream.gradle_plugin_portal", "/maven/", u.GradlePluginPortal),
 		}},
 		{"NuGet", "nuget", []upstreamSetting{single("upstream.nuget", "/nuget/", u.NuGet), single("upstream.nuget_search", "/nuget/", u.NuGetSearch)}},
